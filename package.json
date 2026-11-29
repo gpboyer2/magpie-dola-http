@@ -1,0 +1,47 @@
+{
+  "name": "magpie-dola-work-auth",
+  "version": "0.5.0",
+  "description": "Dola Work (Dola, formerly Cici) subscription as magpie models, over HTTP: no desktop app, no buttons.",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "opencode",
+    "opencode-plugin",
+    "dola",
+    "dola-work",
+    "cici"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "magpie": {
+    "name": "Dola Work",
+    "icon": "https://raw.githubusercontent.com/gpboyer2/magpie-dola-work/main/icon.png",
+    "maxConcurrency": 5,
+    "summary": {
+      "en": "Doubao Work subscription as magpie models. Sign in by pasting a cookie, from a local browser, or from the desktop client; every model in the account's menu becomes available, with real quota and daily check-in.",
+      "zh": "把豆包工作订阅变成 magpie 的模型。粘贴 Cookie、读本机浏览器或读桌面客户端都能登录，账号模型菜单里的全部模型（豆包 / DeepSeek / Kimi / GLM 等）都能用，并汇报真实积分与每日签到。"
+    },
+    "keywords": [
+      "magpie",
+      "opencode",
+      "opencode-plugin",
+      "dola",
+      "dola-work",
+      "cici"
+    ]
+  }
+}
