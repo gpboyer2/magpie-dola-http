@@ -29,7 +29,7 @@
   ],
   "magpie": {
     "name": "Dola Work",
-    "icon": "https://raw.githubusercontent.com/gpboyer2/magpie-dola-work/main/icon.png",
+    "icon": "https://raw.githubusercontent.com/gpboyer2/magpie-dola-http/main/icon.png",
     "maxConcurrency": 5,
     "summary": {
       "en": "Doubao Work subscription as magpie models. Sign in by pasting a cookie, from a local browser, or from the desktop client; every model in the account's menu becomes available, with real quota and daily check-in.",
