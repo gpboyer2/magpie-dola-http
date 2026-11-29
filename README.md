@@ -3,8 +3,8 @@
 把 Dola Work（Dola，原 Cici）的订阅额度变成 magpie 网关上的一组模型。登录一次之后，
 Claude Code、Codex、OpenCode 或任何走 OpenAI 兼容接口的客户端都能直接调用。
 
-**不用装客户端、不用开 App。** 模型调用、模型菜单、额度全部走 HTTP。登录用浏览器扫码
-或粘贴 Cookie 即可。
+**不用装客户端、不用开 App。** 模型调用、模型菜单全部走 HTTP（额度接口海外版不提供，见下）。
+登录用浏览器扫码或粘贴 Cookie 即可。
 
 改造自 [miaocell/magpie-doubao-work-auth](https://github.com/miaocell/magpie-doubao-work-auth)（MIT）。
 
@@ -31,6 +31,8 @@ magpie provider test dola
 
 ## 已知问题
 
+- 额度：`/alice/commerce/sale/subscription/quota/summary/` 在 dola.com 返回 404，海外版没有
+  订阅额度接口，卡片显示「无额度接口」而不是「稍后重试」；模型调用不受影响。
 - 对话请求目前会被上游回「当前服务访问频繁，请稍后重试」；登录、模型列表（19 个）正常。
   `/chat/completion` 的路径和 SSE 形态与豆包一致，卡在请求参数的最后一层，待对齐。
 
