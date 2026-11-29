@@ -304,32 +304,42 @@ export default async function DoubaoPodPlugin(input = {}) {
           return { error: String(error?.message || error).slice(0, 300), windows: [], ...(error?.signIn ? { signIn: error.signIn } : {}) }
         }
 
-        // 两个接口分别取：任一瞬时失败不该让整块额度变成「暂时无法获取」
+        // 两个接口分别取：任一瞬时失败不该让整块额度变成「暂时无法获取」。
+        // 但要留住最后一次的错：404 与超时不是一回事——
+        // dola.com（海外版）没有 quota/summary 这条路由，回「稍后自动重试」是骗人。
         const settle = async (path, body) => {
+          let lastError
           for (let attempt = 0; attempt < 2; attempt++) {
-            try { return await session.json(path, body) }
+            try { return { data: await session.json(path, body) } }
             catch (error) {
               if (error?.signIn) throw error
-              if (attempt === 1) return undefined
-              await new Promise((resolve) => setTimeout(resolve, 400))
+              lastError = error
+              if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400))
             }
           }
-          return undefined
+          return { error: lastError }
         }
 
         try {
-          const summary = await settle('/alice/commerce/sale/subscription/quota/summary/', { product_line: 'membership' })
-          if (!summary) {
+          const summaryResult = await settle('/alice/commerce/sale/subscription/quota/summary/', { product_line: 'membership' })
+          if (summaryResult.error) {
+            if (summaryResult.error?.status === 404) {
+              return {
+                error: 'Dola 海外版（dola.com）没有订阅额度接口，额度请以官网为准；模型仍可正常使用',
+                windows: [],
+              }
+            }
             return { error: '额度汇总暂时取不到，稍后会自动重试', windows: [] }
           }
+          const summary = summaryResult.data
           // overview 只提供套餐名，拿不到就用 summary 里的订阅信息兜底
-          const overview = await settle('/alice/commerce/sale/subscription/overview/', { product_line: 'membership' })
+          const overview = (await settle('/alice/commerce/sale/subscription/overview/', { product_line: 'membership' })).data
           // 活动赠送卡不在 overview 里，得单独问一次（官方额度页自己也调这个只读接口）。
           // 免费体验账号唯一有额度的地方往往就是这里，不读的话界面只能显示「暂无额度」。
-          const cards = await settle('/alice/commerce/marketing/card/list/', {
+          const cards = (await settle('/alice/commerce/marketing/card/list/', {
             status_in: [1, 2, 3, 4],
             with_limit_status: true,
-          })
+          })).data
           // 签到状态一并带上：额度卡片上直接能看到今天签没签。
           // 缓存 10 分钟——签到的变化周期是按天的，没必要每次刷额度都去打一次上游。
           let checkin = session.checkinCache
