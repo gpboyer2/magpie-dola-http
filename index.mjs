@@ -1,14 +1,14 @@
 /**
  * Dola Work（Doubao Work）的 magpie 供应商插件。
  *
- * 目标不是包一层客户端去替人点按钮，而是把Dola Work的订阅额度变成 magpie
+ * 目标不是包一层客户端去替人点按钮，而是把 Dola Work 的订阅额度变成 magpie
  * 网关上的一组正常模型：登录一次，Claude Code / Codex / OpenCode / 任何走
  * OpenAI 兼容接口的 Agent 都能用，消耗的是这个账号的积分。
  *
  * 登录有三种方式，都不强制装客户端：
  *  - 粘贴 Cookie（最省事，多账号就多粘几次）
  *  - 从本机浏览器自动读（Chrome / Edge / WebView2）
- *  - 从Dola Work客户端读（装了才有）
+ *  - 从 Dola Work 客户端读（装了才有）
  *
  * 导入后凭据存进插件自己的保管库（DPAPI 加密），此后与客户端完全解耦：
  * 客户端退出登录、切号、卸载都不影响已经导入的账号。
@@ -51,7 +51,7 @@ export default async function DoubaoPodPlugin(input = {}) {
 
   function bindingOf(auth) {
     if (auth?.type !== 'api' || typeof auth.key !== 'string') {
-      throw Object.assign(new ProviderError('请先登录Dola Work账号。', 401, 'sign_in_required'), { signIn: 'expired' })
+      throw Object.assign(new ProviderError('请先登录 Dola Work 账号。', 401, 'sign_in_required'), { signIn: 'expired' })
     }
     let binding
     try { binding = JSON.parse(auth.key) }
@@ -108,12 +108,12 @@ export default async function DoubaoPodPlugin(input = {}) {
         // ① 粘贴 Cookie —— 不依赖任何客户端，多平台都能用
         {
           type: 'api',
-          label: '粘贴Dola Cookie',
+          label: '粘贴 Dola Cookie',
           placeholder: 'sessionid=...; sessionid_ss=...',
           prompts: [{
             type: 'password',
             key: 'cookie',
-            message: 'Dola Cookie（浏览器登录 doubao.com 后从开发者工具复制）',
+            message: 'Dola Cookie（浏览器登录 dola.com 后从开发者工具复制）',
             placeholder: 'sessionid=...; ttwid=...',
             validate: (value) => (value && /sessionid(_ss)?=/.test(value))
               ? undefined
@@ -160,7 +160,7 @@ export default async function DoubaoPodPlugin(input = {}) {
         {
           type: 'api',
           keyless: true,
-          label: '用浏览器登录Dola（自动抓取）',
+          label: '用浏览器登录 Dola（自动抓取）',
           placeholder: '插件开一个窗口，你登录后自动完成',
 
           async authorize(_inputs, { signal } = {}) {
@@ -205,8 +205,8 @@ export default async function DoubaoPodPlugin(input = {}) {
               return {
                 type: 'failed',
                 error: aborted
-                  ? `登录窗口已关闭。\n\n如果是不小心关掉的，重试一次就好；也可以改用「粘贴Dola Cookie」，不用开浏览器更稳。`
-                  : `等了 5 分钟没看到登录成功（${launched.name} 窗口已关闭）。\n\n如果刚才在输验证码，重试一次、中间别切走窗口；也可以改用「粘贴Dola Cookie」。`,
+                  ? `登录窗口已关闭。\n\n如果是不小心关掉的，重试一次就好；也可以改用「粘贴 Dola Cookie」，不用开浏览器更稳。`
+                  : `等了 5 分钟没看到登录成功（${launched.name} 窗口已关闭）。\n\n如果刚才在输验证码，重试一次、中间别切走窗口；也可以改用「粘贴 Dola Cookie」。`,
               }
             }
 
@@ -234,16 +234,16 @@ export default async function DoubaoPodPlugin(input = {}) {
           },
         },
 
-        // ② 从Dola Work客户端读 —— 装了客户端才有的选项
+        // ② 从 Dola Work 客户端读 —— 装了客户端才有的选项
         {
           type: 'api',
           keyless: true,
-          label: '从Dola Work客户端读取（需已安装）',
-          placeholder: '本机已登录的Dola Work账号',
+          label: '从 Dola Work 客户端读取（需已安装）',
+          placeholder: '本机已登录的 Dola Work 账号',
           prompts: [{
             type: 'text',
             key: 'userDataDir',
-            message: 'Dola Work数据目录（留空会自动查找）',
+            message: 'Dola Work 数据目录（留空会自动查找）',
             placeholder: '留空即可，插件会自动找',
             required: false,
           }, {
@@ -372,7 +372,7 @@ export default async function DoubaoPodPlugin(input = {}) {
           const catalog = await sessionFor(auth).models(undefined, true)
           return magpieModels(catalog, PROVIDER)
         } catch (error) {
-          log('warn', `获取Dola Work模型失败：${error?.message}`)
+          log('warn', `获取 Dola Work 模型失败：${error?.message}`)
           if (error?.signIn) throw error
           return provider.models
         }
