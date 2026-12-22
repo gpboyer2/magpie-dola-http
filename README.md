@@ -38,4 +38,4 @@ magpie provider test dola
 
 ## 许可
 
-MIT，保留上游版权。
+MITNC-1.0（MIT + NO CLAUDE），保留上游版权。
